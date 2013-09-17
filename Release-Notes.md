@@ -1,3 +1,8 @@
+# 0.9.0
+* Renamed LiveDB to OrigoDB
+* New packet format for journal with compression and checksums
+* protocol buffers serialization *Experimental feature!*
+
 # 0.8.0-preview
 This is a preview release of an exciting new child model feature. The feature allows reuse of existing models by including them as children. Engine.Execute will dispatch commands and queries to the correct child model using type inference. [Child Models](child_models) also work with the proxy feature.
 
@@ -21,3 +26,11 @@ This release introduces BREAKING CHANGES and contains several new experimental f
 * [Journal utility](store_utility) - tool to convert between storage formats.
 * New [Journal file scheme](file_storage) - Journal file names have the format 0002.0425.journal
 * [Extensibility](extensibility) - Extend LiveDb with custom storage, logging, serialization, synchronization, etc
+
+# 0.4.1
+Added Command.Abort() helper method and fixed a bug, see http://livedomain.codeplex.com/workitem/2485
+
+#0.4.0
+Added initial support for different types of storage.
+
+#0.3.0
