@@ -1,2 +1,2 @@
 * [Release Notes](release_notes)
-* [Documentation](docs)
+* [Documentation](documentation)
