@@ -1,5 +1,5 @@
 # 0.9.0
-* Renamed LiveDB to OrigoDB
+* Renamed to OrigoDB
 * New packet format for journal with compression and checksums
 * protocol buffers serialization *Experimental feature!*
 
