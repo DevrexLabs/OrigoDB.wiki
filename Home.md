@@ -1,1 +1,2 @@
-Welcome to the origodb wiki!
+* [Release Notes](release_notes)
+* [Documentation](docs)
