@@ -1,21 +1,27 @@
 * [Quick Start Guide](start_guide)
 * [FAQ](faq)
+
 ### [Modeling](modeling)
-* [Child Models](child_models)
 * Writing Commands
 * Writing Queries
-* [Compiled Linq Queries](compiled-linq-queries)
+* [Child Models](child_models)
 * [Views](views)
+* [Compiled Linq Queries](compiled-linq-queries)
 * [Schema evolution](schema_evolution)
+
+### Hosting and configuration
 * [Engine](engine)
-* [Client API](client_api)
-* [Partition Client](partition_client)
-* [Connection strings](connection_strings)
 * [Transparent Proxying](proxying)
 * [Configuration](configuration)
 * [Extensibility](extensibility)
+
+### Client library
+* [Client API](client_api)
+* [Partition Client](partition_client)
+* [Connection strings](connection_strings)
+
+### Storage
 * [File storage](file_storage)
 * [Sql storage](sql_storage)
 * [Snapshots](snapshots)
 * [Store Utility](store_utility) - journal and snapshot conversion tool
-
