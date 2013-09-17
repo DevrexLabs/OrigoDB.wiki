@@ -1,7 +1,6 @@
 * [Quick Start Guide](start_guide)
-* [FAQ](faq)
-
-### [Modeling](modeling)
+### Modeling
+* [Modeling basics](modeling)
 * Writing Commands
 * Writing Queries
 * [Child Models](child_models)
