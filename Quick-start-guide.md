@@ -30,7 +30,7 @@ Create a class that derives from `Model` and add members to hold data, usually c
     }
 
 ## Create commands
-Commands are used to update the model. Derive from Command<M> or CommandWithResults<M,R> where M is the type of your model and R is the result type
+Commands are used to update the model. Derive from `Command<M>` or `CommandWithResults<M,R>` where `M` is the type of your model and `R` is the result type
 
     [Serializable]
     public class AddTaskCommand : OrigoDb.Core.Command<TaskModel>
