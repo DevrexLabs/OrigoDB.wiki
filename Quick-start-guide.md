@@ -11,7 +11,7 @@ The following topics are covered:
 ## Add the library
 The OrigoDB.Core library is a single assembly. Grab the latest OrigoDb.Core.dll from the download page and add as a reference to your .NET project. Or install the [nuget package](url:http://nuget.org/List/Packages/OrigoDB.Core) by typing `Install-Package OrigoDB.Core` in visual studio's package manager console.
 
-## Define the domain model
+## Define the in-memory model
 Create a class that derives from `Model` and add members to hold data, usually collections. Mark the class and any referenced types with the `Serializable` attribute. An instance of this class is your in-memory database.
 
     [Serializable]
@@ -53,6 +53,7 @@ Commands are used to update the model. Derive from Command<M> or CommandWithResu
 
 ## Executing commands
 Create a command object and pass it to the engine for execution:
+    
     AddTaskCommand addTaskCommand = new AddTaskCommand {
        Title = "Start using OrigoDB",
        Description = "No more relational modeling, sql or object relational mapping for me!",
@@ -83,5 +84,5 @@ You can use either ad-hoc linq queries passed as lambdas to the engine or you ca
     var query = new TasksDueBefore{DueDate = DateTime.Today.AddDays(1)};
     IEnumerable<Task> tasksDue = engine.Execute(query);
 
-## Congratulations!
-We've covered the absolute basics here, but essentially there's not much more to developing than defining the model, and writing commands and queries.
+## Summary
+We've covered the absolute basics here, but essentially there's not much more to developing than defining the model, and writing commands and queries. We used explicit transactions, an anemic model and the transaction script pattern. Next, you might wan't to check out [implicit transactions](implicit-transactions), where commands and queries are derived from methods on the model.
