@@ -2,14 +2,14 @@ Here's a complete guide to get you started with developing your first OrigoDB ap
 The following topics are covered:
 
 * Adding the library to your project
-* Define your domain model
-* Create commands
+* Define the in-memory model
+* Create commands and queries
 * Hosting the engine
 * Executing commands
 * Executing queries
 
 ## Add the library
-The OrigoDB.Core library is a single assembly. Grab the latest OrigoDb.Core.dll from the download page and add as a reference to your .NET project. Or install the [nuget package](url:http://nuget.org/List/Packages/OrigoDB.Core) by typing `Install-Package OrigoDB.Core` in package manager console.
+The OrigoDB.Core library is a single assembly. Grab the latest OrigoDb.Core.dll from the download page and add as a reference to your .NET project. Or install the [nuget package](url:http://nuget.org/List/Packages/OrigoDB.Core) by typing `Install-Package OrigoDB.Core` in visual studio's package manager console.
 
 ## Define the domain model
 Create a class that derives from `Model` and add members to hold data, usually collections. Mark the class and any referenced types with the `Serializable` attribute. An instance of this class is your in-memory database.
@@ -33,7 +33,7 @@ Create a class that derives from `Model` and add members to hold data, usually c
 Commands are used to update the model. Derive from Command<M> or CommandWithResults<M,R> where M is the type of your model and R is the result type
 
     [Serializable]
-    public class AddTaskCommand : LiveDomain.Core.Command<TaskModel>
+    public class AddTaskCommand : OrigoDb.Core.Command<TaskModel>
     {
        public string Title{get;set;}
        public string Description{get;set;}
@@ -70,7 +70,7 @@ You can use either ad-hoc linq queries passed as lambdas to the engine or you ca
     var tasksDue = engine.Execute(m => m.Tasks.Where(t => DateTime.Today > t.DueBy).OrderByDesc(t => t.DueDy));
 
     [Serializable]
-    public class TasksDueBefore<TaskModel, IEnumerable<Task>> : Query<M,R>
+    public class TasksDueBefore<TaskModel, IEnumerable<Task>> : OrigoDb.Core.Query<M,R>
     {
        public DateTime DueDate{get;set;}
 
