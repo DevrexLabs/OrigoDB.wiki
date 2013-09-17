@@ -4,10 +4,10 @@
 * [Modeling basics](basic-modeling)
 * Writing Commands
 * Writing Queries
-* [Child Models](child_models)
+* [Child Models](child-models)
 * [Views](views)
 * [Compiled Linq Queries](compiled-linq-queries)
-* [Schema evolution](schema_evolution)
+* [Schema evolution](schema-evolution)
 
 ### Hosting and configuration
 * [Engine](engine)
@@ -16,12 +16,12 @@
 * [Extensibility](extensibility)
 
 ### Client library
-* [Client API](client_api)
-* [Partition Client](partition_client)
-* [Connection strings](connection_strings)
+* [Client API](client-api)
+* [Partition Client](partition-client)
+* [Connection strings](connection-strings)
 
 ### Storage
-* [File storage](file_storage)
-* [Sql storage](sql_storage)
+* [File storage](file-storage)
+* [Sql storage](sql-storage)
 * [Snapshots](snapshots)
-* [Store Utility](store_utility) - journal and snapshot conversion tool
+* [Store Utility](store-utility) - journal and snapshot conversion tool
