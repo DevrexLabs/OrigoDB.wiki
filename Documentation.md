@@ -1,11 +1,10 @@
-
 * [Quick Start Guide](start_guide)
 * [FAQ](faq)
 ### [Modeling](modeling)
 * [Child Models](child_models)
 * Writing Commands
 * Writing Queries
-* [Compiled Linq Queries](compiled_linq_queries)
+* [Compiled Linq Queries](compiled-linq-queries)
 * [Views](views)
 * [Schema evolution](schema_evolution)
 * [Engine](engine)
