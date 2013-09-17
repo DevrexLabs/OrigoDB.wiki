@@ -1,2 +1,2 @@
-* [Release Notes](wiki/release_notes)
+* [Release Notes](wiki/release-notes)
 * [Documentation](wiki/documentation)
