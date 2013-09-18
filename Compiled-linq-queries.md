@@ -21,16 +21,16 @@ Note how the `Customer.Name` property is used within the query.
 
 ## Example
 
-   //import extension methods
-   using OrigoDb.Core.Linq;
+    //import extension methods
+    using OrigoDb.Core.Linq;
 
-   var query = "(from Customer c in db.Customers where c.Name.StartsWith(@arg0)).First()"
+    var query = "(from Customer c in db.Customers where c.Name.StartsWith(@arg0)).First()"
   
-   //call untyped
-   object untypedResult = engine.Execute(query, "R"); // "R" is params object[]
+    //call untyped
+    object untypedResult = engine.Execute(query, "R"); // "R" is params object[]
 
-   //call typed
-   string customerName = engine.Execute<MyModel, string>(query, "H");
+    //call typed
+    string customerName = engine.Execute<MyModel, string>(query, "H");
 
 ## Compilation
 The query is compiled the first time it is evaluated. The compilation depends on the number and types of arguments passed. Subsequent calls with the same linqQuery must pass the same number and types of arguments.
