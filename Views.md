@@ -1,4 +1,3 @@
-
 Queries that return objects directly from the in-memory model should be avoided. Objects are seldom isolated, they have references to other objects which have references to yet other objects and so on. 
 
 For a highly interconnected model, returning an entity or collection of entities will result in a lot of related data being extracted from the model. At worst, the entire model could be returned! The data returned is usually serialized, could contain sensitive information and exposes unwanted behavior and properties in the calling context. One way to address this issue is using views.
@@ -10,6 +9,7 @@ Consider the model  below. A `Product` has a reference to one or more `Category`
     {
         List<Category> _categories;
     }
+
     class Category
     {
         List<Product> _products;
@@ -37,8 +37,7 @@ You might think the following is a good idea:
 Here's a better way to do it:
 
     //Better?
-    var categories = engine
-       .Execute(m => m.Categories.Select(c => new CategoryView(c)).ToList());
+    var cats = engine.Execute(m => m.Categories.Select(c => new CategoryView(c)).ToList());
 
 Note how the `CategoryView` constructor takes a `Category` parameter. This is just one way to do it. What's
 important here is that the mapping is taking place within the Execute-method. 
@@ -73,7 +72,7 @@ Ad-hoc lambda queries in application code aren't always desirable, they can beco
     }
 
     // executing the query...
-    var categories = engine.Execute(new CategoryViewQuery());
+    var cats = engine.Execute(new CategoryViewQuery());
 
 ### Summary
 Returning specific view objects from commands and queries is a good practice with multiple benefits:
