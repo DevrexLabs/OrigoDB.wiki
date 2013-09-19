@@ -1,5 +1,7 @@
 OrigoDb writes trace, debug, info, warnings and exceptions using the `ILogger` interface. The implementation included in the core library has (currently) no output. You can plug in any logging framework by implementing a custom ILoggerFactory or choosing an existing module.
 
+    what().happened().to().code;
+    formatting()?
 Existing modules:
 * log4net
 * [Blackbox](https://github.com/patriksvensson/blackbox)
