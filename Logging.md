@@ -2,10 +2,12 @@ OrigoDb writes trace, debug, info, warnings and exceptions using the `ILogger` i
 
 The ILoggerFactory har these members:
 
-    ILogger GetLoggerForCurrentClass();
-    ILogger GetLogger(string name);
+    ILogger GetLoggerForCallingType();
+    ILogger GetLogger(Type type);
 
-Origo components call the GetLoggerForCurrentClass() which should retrun the fullname of the type including the namespace. Most log frameworks can filter or direct to different targets based on these names.
+Implementing a module means implementing ILogger and an ILoggerFactory which returns ILogger instances. See the source for examples.
+
+Origo components call the GetLoggerForCurrentClass() which should return the fullname of the type including the namespace. Most log frameworks can filter or direct to different targets based on these names.
 
 ## Available modules
 * log4net
