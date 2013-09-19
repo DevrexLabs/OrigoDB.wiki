@@ -1,6 +1,6 @@
 OrigoDb writes trace, debug, info, warnings and exceptions using the `ILogger` interface. The implementation included in the core library has (currently) no output. You can plug in any logging framework by implementing a custom `ILoggerFactory` or choosing an existing module.
 
-The ILoggerFactory har these members:
+The `ILoggerFactory` has these members:
 
     ILogger GetLoggerForCallingType();
     ILogger GetLogger(Type type);
