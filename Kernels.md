@@ -2,6 +2,11 @@ The `Kernel` is the engine component responsible for transactional integrity. It
 
 There are 3 kernels to choose from. Optimistic (default), Pessimistic (deprecated) and the Royal Food Taster.
 
+    //Choosing a kernel
+    var config = EngineConfiguration.Create();
+    config.Kernel = Kernels.RoyalFoodTaster;
+    _db = Db.For<MyModel>(config);
+
 One task performed by the kernel is rolling back after a failed command. There is (currently) no way to undo the effects of a failed command. The only way is to replace the model with the version just prior to the failure. The different kernel types do this replacement in slightly different ways.
 
 ## Optimistic Kernel
