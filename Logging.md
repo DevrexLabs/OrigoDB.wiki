@@ -16,6 +16,7 @@ Origo components call the GetLoggerForCurrentClass() which should retrun the ful
 1. Add a reference to the logging module, eg `OrigoDb.Modules.BlackBox`. 
 2. Add module specific configuration to the application configuration file
 3. Tell your`EngineConfiguration` to use the module
+
 using code like this:
 
      var config = EngineConfiguration.Create();
