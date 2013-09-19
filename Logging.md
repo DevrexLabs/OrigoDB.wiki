@@ -13,3 +13,4 @@ Existing modules:
     config = EngineConfiguration.Create();
     config.SetLoggerFactory(cfg => new BlackBoxLoggerFactory());
     db = Db.For<MyModel>(config);
+
