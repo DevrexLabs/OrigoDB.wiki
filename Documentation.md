@@ -11,9 +11,12 @@
 
 ### Hosting and configuration
 * [Engine](engine)
+* [Kernels](kernels)
 * [Transparent Proxying](proxying)
 * [Configuration](configuration)
 * [Extensibility](extensibility)
+* [Logging](logging)
+
 
 ### Client library
 * [Client API](client-api)
