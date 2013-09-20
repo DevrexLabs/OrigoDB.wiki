@@ -13,6 +13,7 @@ The OrigoDB.Core library is a single assembly. Grab the latest OrigoDb.Core.dll 
 
 ## Define the in-memory model
 Create a class that derives from `Model` and add members to hold data, usually collections. Mark the class and any referenced types with the `Serializable` attribute. An instance of this class is your in-memory database.
+
 ```csharp
     [Serializable]
     public class Task
@@ -29,8 +30,10 @@ Create a class that derives from `Model` and add members to hold data, usually c
        public TaskModel() { Tasks = new List<Task>(); }
     }
 ```
+
 ## Create commands
 Commands are used to update the model. Derive from `Command<M>` or `CommandWithResults<M,R>` where `M` is the type of your model and `R` is the result type
+
 ```csharp
     [Serializable]
     public class AddTaskCommand : OrigoDb.Core.Command<TaskModel>
@@ -48,9 +51,11 @@ Commands are used to update the model. Derive from `Command<M>` or `CommandWithR
 ```
 ## Hosting the engine
 `Engine.For<M>()` will create an initial model, write it as a snapshot to disk and then return an engine ready to execute commands and queries.
+
 ```csharp
     IEngine<TaskModel> engine = Engine.For<TaskModel>();
 ```
+
 ## Executing commands
 Create a command object and pass it to the engine for execution:
 ```csharp    
