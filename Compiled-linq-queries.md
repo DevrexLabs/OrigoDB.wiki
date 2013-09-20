@@ -3,24 +3,24 @@ _Note! This is an experimental feature and subject to change!_
 An OrigoDb engine can compile and cache parameterized linq queries passed as a strings. 
 
 The following extension methods are defined in the namespace `OrigoDB.Core.Linq`:
-
+```csharp
     public object Engine.Execute(string linqQuery, param object[] args);
     public TResult Engine.Execute<TModel, TResult>(string linqQuery, param object[] args);
-
+```
 The linqQuery must be a valid c# expression. The expression is evaluated with the provided arguments and the result is returned to the caller.
 
 ## Parameters
 Use `db` within the query to reference the model during execution. 
 Access the arguments in the `args` param array using `@arg0`, `@arg1`, `@arg2` etc
 The type of each parameter is derived from the actual argument passed. Example:
-
+```csharp
     class Customer{ public string Name;}
     engine.Execute("@arg0.Name", new Customer{Name = "Homer"});
-
+```
 Note how the `Customer.Name` property is used within the query.
 
 ## Example
-
+```csharp
     //import extension methods
     using OrigoDb.Core.Linq;
 
@@ -31,7 +31,7 @@ Note how the `Customer.Name` property is used within the query.
 
     //call typed
     string customerName = engine.Execute<MyModel, string>(query, "H");
-
+```
 ## Compilation
 The query is compiled the first time it is evaluated. The compilation depends on the number and types of arguments passed. Subsequent calls with the same linqQuery must pass the same number and types of arguments.
 
