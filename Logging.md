@@ -7,10 +7,10 @@ OrigoDb writes trace, debug, info, warnings, errors and exceptions using an `ILo
 Implementing a module means implementing `ILogger` and an `ILoggerFactory` which returns `ILogger` instances. See the source for examples.
 
 The `ILoggerFactory` has these members:
-
+```csharp
     ILogger GetLoggerForCallingType();
     ILogger GetLogger(Type type);
-
+```
 Origo components call the `GetLoggerForCurrentClass()` which should return the fullname of the type including the namespace. Most log frameworks can filter and dispatch to different targets based on these names.
 
 ##  Configuring a logging module
@@ -19,7 +19,8 @@ Origo components call the `GetLoggerForCurrentClass()` which should return the f
 3. Tell your`EngineConfiguration` to use the module
 
 using code like this:
-
+```csharp
      var config = EngineConfiguration.Create();
      config.SetLoggerFactory(cfg => new BlackBoxLoggerFactory());
      db = Db.For<MyModel>(config);
+```
