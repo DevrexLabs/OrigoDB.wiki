@@ -1,4 +1,4 @@
-* [Quick Start Guide](start_guide)
+* [Quick Start Guide](quick-start-guide)
 
 ### Modeling
 * [Modeling basics](basic-modeling)
