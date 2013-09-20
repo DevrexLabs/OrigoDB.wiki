@@ -3,7 +3,7 @@ Since version 0.7.0 the client API is included with OrigoDb.Core. The client API
 
 * LocalEngineClient
 * RemoteEngineClient
-* [PartitionClusterClient] (code-only configuration)
+* [PartitionClusterClient](partition-client) (code-only configuration)
 
 All clients implement `IEngine<M>` and therefore support [Transparent Proxying](proxyinh) which is implemented as an extension method.
 
