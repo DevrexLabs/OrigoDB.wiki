@@ -4,9 +4,9 @@ The engine...
 * synchronizes requests for read and write access to the database
 
 The recommended way to create an engine is through the [client API](client-api):
-
+```csharp
     var engine = Engine.For<MyModel>();
-
+```
 `Engine.For<MyModel>()` calls `Engine.LoadOrCreate<MyModel>()`, wraps the returned `Engine` with a `LocalEngineClient` which implements `IEngine<MyModel>`.
 
 The major benefit of using the [Client API](client-api) is that you can transparently upgrade from embedded engine to remote server by modifying the application configuration file.
@@ -24,8 +24,9 @@ Location of the journal and snapshots. If no location is specified, a default is
 
 ## EngineConfiguration
 You might want to use a different location for journal and snapshots or configure the engine for non-default behavior. If you don't pass an EngineConfiguration, the default, provided by `EngineConfiguration.Create()`, will be used.
-
+```csharp
     var config = EngineConfiguration.Create();
     config.SnapshotLocation = "\\myserver\mysnapshots";
     config.Location = "c:\journal";
     var engine = Engine.Load<MyModel>(config);
+```
