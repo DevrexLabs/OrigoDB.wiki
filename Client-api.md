@@ -28,8 +28,8 @@ Switching from embedded to remote without rebuilding:
 
 The identifier string passed to `Engine.For<T>(identifier)` for will be processed according to the following:
 1. Connection string name for connection string in app.config / web.config if it exists
-2. Connection string if it contains a "="
-4. Path to local command journal store
+1. Connection string if it contains a "="
+1. Path where journal files will be stored
 
 The return type of `Engine.For<T>()` is always `IEngine<T>` but the actual type of client returned depends on your configuration. It's always one of the 3 clients listed above.
 
@@ -45,3 +45,9 @@ A local client has similar behavior. The first call to `Engine.For<T>()` will lo
     //Shutdown specific engine
     IEngine client = Engine.For<MyModel>();
     (client as LocalEngineClient<MyModel>).Engine.Close();
+
+## Transparent Proxy
+The client API supports proxying as well. For all of the examples above, `Engine.For<T>` can be replaced with `Db.For<T>` returning a transparent proxy. It's equivalent to the following:
+
+    var engine = Engine.For<MyModel>();
+    var db = engine.GetTransparentProxy();
