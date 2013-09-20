@@ -7,8 +7,9 @@ OrigoDb can be extended with custom behavior by choosing between existing or wri
 * `IFormatter` - Xml, Json, BinaryFormatter (default), ProtoBuf...
 
 ###  Example
+```csharp
     var config = new EngineConfiguration();
     config.SetStoreFactory(cfg => new MyStorageProvider(cfg));
     _db = Db.For<MyModel>(config);
-
+```
 When the engine requests an instance of `IStore`, the injected custom constructor function is invoked, overriding the default `FileStore` implementation. Similar injection methods are available for the other interfaces are available.
