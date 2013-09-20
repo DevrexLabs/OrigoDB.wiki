@@ -1,6 +1,7 @@
 **Note! This is an experimental feature and needs more testing!**
 This is a feature which enables reuse of existing models by including them in your Model. Here's a part of the Model class supporting this feature:
 ```csharp
+    [Serializable]
     public class Model
     {
        //keyed by model type
