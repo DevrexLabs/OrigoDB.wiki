@@ -32,7 +32,7 @@ Here's some example code to show how to configure a client.
        }
     );
 
-We recommend creating a custom client class which derives from PartitionClusterClient and performs the configuration in the constructor. Alternatively, define a custom builder class.
+Consider creating a custom client class which derives from PartitionClusterClient and encapsulates the configuration. Alternatively, define a custom builder class.
 
 ## Dispatching
 The dispatcher returns either a zero-based index of the target node or an array of node indices for dispatching to multiple nodes. If you want to dispatch to all nodes, there is no need to register a dispatcher.
