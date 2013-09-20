@@ -2,6 +2,7 @@ OrigoDb Server, commercially available, supports horizontal data partitioning. `
 
 Here's some example code to show how to configure a client.
 
+```csharp
     var client = new PartitionClusterClient<TaskModel>();
     var node0 = Engine.For<TaskModel>("mode=embedded;host=node1");
     var node1 = Engine.For<TaskModel>("mode=embedded;host=node2");
@@ -31,7 +32,7 @@ Here's some example code to show how to configure a client.
           return list.Reverse().Take(10).ToArray();
        }
     );
-
+```
 Consider creating a custom client class which derives from PartitionClusterClient and encapsulates the configuration. Alternatively, define a custom builder class.
 
 ## Dispatching
@@ -43,6 +44,7 @@ The merger is a function which merges results from multiple cluster nodes. For a
 ## Transparent Execution
 The PartitionClusterClient implements the IEngine interface, use it. The client will transparently take care of dispatching and merging for you.
 
+```csharp
     //execute commands. They will be dispatched to the correct nodes
     client.Execute(new AddTaskCommand{ 
        Id = 1, 
@@ -61,7 +63,7 @@ The PartitionClusterClient implements the IEngine interface, use it. The client 
     //using merger registered for the type TaskView[]
     var query = new GetTasksByCategoryQuery("Recreation");
     var tasksByCatetory = client.Execute<TaskModel, TaskView[]>(query);
-
+```
 
 ## Partitioning schemes
 This example partitions using a modulus function. Adding/removing nodes means all the data needs to be repartitioned. With this scheme, repartioning can consume a lot of time,cpu and bandwidth. Also, the client needs to be refreshed with the number of nodes. To avoid repartitioning you can using a range partitioning scheme. With range partitioning you decide up front on which range of keys each node will handle. No data needs to be moved between nodes and the client need only be configured once.
