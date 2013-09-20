@@ -1,7 +1,7 @@
 The store utility is a standalone command line executable used to convert between storage formats or upgrade from a previous version.
 
 ## Syntax
-``` origodb.storeutility.exe convert <args>```
+`origodb.storeutility.exe convert <args>`
 ### Args
 *Name* | *Description*
 -------|--------------
