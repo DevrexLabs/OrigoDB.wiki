@@ -1,4 +1,3 @@
-
 Upgrading an existing database can be a challenge whatever type of database you use. This section describes what kinds of problems can arise when using OrigoDb and how you can deal with them.
 
 ## Serialization
@@ -17,7 +16,7 @@ Remote queries and commands are serialized during transfer. This can become an i
 The guiding principle is *serialize as few types as possible*. Obviously, commands need to be serialized, but you can avoid embedding custom objects within commands. Here are two commands that achieve the same thing. The first example creates a `Task` during execution, the second example has a field of type `Task`.
 
 ### Commands
-
+```csharp
     //Good design
     [Serializable]
     public class AddTaskCommand : Command<MyModel>
@@ -31,9 +30,9 @@ The guiding principle is *serialize as few types as possible*. Obviously, comman
        }
        //constructor omitted for brevity...
     }
-
-
-    //Bad design, Task object is serialized with the command
+```
+Bad design, Task object is serialized with the command
+```csharp
     [Serialized]
     public class AddTaskCommand : Command<MyModel>
     {
@@ -44,8 +43,8 @@ The guiding principle is *serialize as few types as possible*. Obviously, comman
        }
        //constructor omitted for brevity
     }
-
-If you need to make a breaking change to a command, consider creating a new similar command with a version suffix, eg AddTaskCommand_v2.
+```
+If you need to make a breaking change to a command, consider creating a new similar command with a version suffix, eg `AddTaskCommand_v2`.
 
 ### Keep a complete journal history and delete snapshots
 Snapshots are most often used to speed up load time and can be deleted during upgrade if you have the entire journal preserved. If you can afford the storage space you should keep the entire journal. 
@@ -56,7 +55,7 @@ Another benefit of a complete journal is that you can define entirely new projec
 *Note* - this applies to the default formatter, BinaryFormatter.
 
 Constructors are not called during deserialization. Initializing added fields has to be done somewhere else. You can override `Model.SnapshotRestored` or use lazy initialization in a property wrapping the field.
-
+```csharp
     //added field. WRONG, wont get initialized!
     Dictionary<string,Product> _productsByCategory = new Dictionary<string,Product>();
 
@@ -82,7 +81,7 @@ Constructors are not called during deserialization. Initializing added fields ha
           //code excluded in example for brevity...
        }
     }
-
+```
 ## Summary
 * Serialize as few types as possible
 * Don't rename or remove fields
@@ -94,6 +93,3 @@ Constructors are not called during deserialization. Initializing added fields ha
 * Add a version suffix to commands
 * Implement custom serialization (implement ISerializable)
 * Use a custom serializer, default is BinaryFormatter
-
- Proxying
-When using the transparent proxy feature a special generic command is used to represent methods called on the model, `ProxyCommand`. `ProxyCommand` keeps track of the model method being called and the parameters passed to it. If you have any ProxyCommand objects in the journal you must not modify any of the methods which these commands depend upon.
