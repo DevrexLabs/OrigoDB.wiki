@@ -13,7 +13,7 @@ The OrigoDB.Core library is a single assembly. Grab the latest OrigoDb.Core.dll 
 
 ## Define the in-memory model
 Create a class that derives from `Model` and add members to hold data, usually collections. Mark the class and any referenced types with the `Serializable` attribute. An instance of this class is your in-memory database.
-
+```csharp
     [Serializable]
     public class Task
     {
@@ -28,10 +28,10 @@ Create a class that derives from `Model` and add members to hold data, usually c
        public List<Task> Tasks{get;set;}
        public TaskModel() { Tasks = new List<Task>(); }
     }
-
+```
 ## Create commands
 Commands are used to update the model. Derive from `Command<M>` or `CommandWithResults<M,R>` where `M` is the type of your model and `R` is the result type
-
+```csharp
     [Serializable]
     public class AddTaskCommand : OrigoDb.Core.Command<TaskModel>
     {
@@ -45,15 +45,15 @@ Commands are used to update the model. Derive from `Command<M>` or `CommandWithR
           model.Tasks.Add(task);
        }
     }
-
+```
 ## Hosting the engine
 `Engine.For<M>()` will create an initial model, write it as a snapshot to disk and then return an engine ready to execute commands and queries.
-
+```csharp
     IEngine<TaskModel> engine = Engine.For<TaskModel>();
-
+```
 ## Executing commands
 Create a command object and pass it to the engine for execution:
-    
+```csharp    
     AddTaskCommand addTaskCommand = new AddTaskCommand {
        Title = "Start using OrigoDB",
        Description = "No more relational modeling, sql or object relational mapping for me!",
@@ -62,11 +62,11 @@ Create a command object and pass it to the engine for execution:
 
     //The engine will execute the command against the model and persist to the command journal
     engine.Execute(addTaskCommand);
-
+```
 
 ## Executing queries
 You can use either ad-hoc linq queries passed as lambdas to the engine or you can write strongly typed query classes. 
-
+```csharp
     // ad-hoc linq lambda
     var tasksDue = engine.Execute(m => m.Tasks.Where(t => DateTime.Today > t.DueBy).OrderByDesc(t => t.DueDy));
 
@@ -83,6 +83,6 @@ You can use either ad-hoc linq queries passed as lambdas to the engine or you ca
     // executing the strongly typed query
     var query = new TasksDueBefore{DueDate = DateTime.Today.AddDays(1)};
     IEnumerable<Task> tasksDue = engine.Execute(query);
-
+```
 ## Summary
 We've covered the absolute basics here, but essentially there's not much more to developing than defining the model, and writing commands and queries. We used explicit transactions, an anemic model and the transaction script pattern. Next, you might wan't to check out [implicit transactions](implicit-transactions), where commands and queries are derived from methods on the model.
