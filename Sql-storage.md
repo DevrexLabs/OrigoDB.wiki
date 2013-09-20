@@ -43,5 +43,5 @@ Alternatively, you can set Location to a connection string directly. If so, you 
    var engine = Engine.LoadOrCreate<MyModel>(config);
 ```
 
-## Switching form FileStorage to SqlStorage
-Use the StorageUtility to convert copy a journal from file to sql or sql to file.
+## Converting existing journal
+Use the StorageUtility to copy an existing journal from file to sql or sql to file.
