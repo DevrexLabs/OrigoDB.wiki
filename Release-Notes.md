@@ -1,3 +1,22 @@
+
+## OrigoDb.Core 0.10.2
+* Basic console logging with loglevel filtering
+* Logging redesign
+
+## OrigoDb.SqlStorage 0.1.2
+* Rename to OrigoDb
+
+## OrigoDb.Protobuf 0.1.2
+* Rename to OrigoDb
+
+## OrigoDb.Log4Net 0.1.2
+* Rename to OrigoDb
+* Adapted to redesigned logging
+
+## OrigoDb.BlackBox 0.1.2
+* Rename to OrigoDb
+* Adapted to redesigned logging
+
 # 0.9.0
 * Renamed to OrigoDB
 * New packet format for journal with compression and checksums
