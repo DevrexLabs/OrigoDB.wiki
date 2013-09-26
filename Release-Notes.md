@@ -1,19 +1,18 @@
-
-## OrigoDb.Core 0.10.2
+### OrigoDb.Core 0.10.2
 * Basic console logging with loglevel filtering
 * Logging redesign
 
-## OrigoDb.SqlStorage 0.1.2
+### OrigoDb.SqlStorage 0.1.2
 * Rename to OrigoDb
 
-## OrigoDb.Protobuf 0.1.2
+### OrigoDb.Protobuf 0.1.2
 * Rename to OrigoDb
 
-## OrigoDb.Log4Net 0.1.2
+### OrigoDb.Log4Net 0.1.2
 * Rename to OrigoDb
 * Adapted to redesigned logging
 
-## OrigoDb.BlackBox 0.1.2
+### OrigoDb.BlackBox 0.1.2
 * Rename to OrigoDb
 * Adapted to redesigned logging
 
