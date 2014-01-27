@@ -2,13 +2,13 @@
 
 ### Modeling
 * [Modeling basics](basic-modeling)
-* [Writing Commands]
+* Writing Commands
 * Writing Queries
 * [Child Models](child-models)
 * [Views](views)
 * [Compiled Linq Queries](compiled-linq-queries)
 * [Schema evolution](schema-evolution)
-* [Generic models](generic-models)
+* Generic models
 
 ### Hosting and configuration
 * [Engine](engine)
