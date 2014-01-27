@@ -9,6 +9,7 @@ There's lots of stuff to be done so what are you waiting for? If you're interest
 
 * Help us increase code coverage by writing unit tests
 * Build a relational engine and an SQL parser
+* Implement REDIS model and commands
 * Add NLog integration module (see log4net and BlackBox modules)
 * Add support for out, ref params array parameters to transparent proxying
 * Build sample applications
