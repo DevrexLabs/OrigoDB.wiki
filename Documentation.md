@@ -2,7 +2,7 @@
 
 ### Modeling
 * [Modeling basics](basic-modeling)
-* [Writing Commands](commands)
+* [Writing Commands]
 * Writing Queries
 * [Child Models](child-models)
 * [Views](views)
