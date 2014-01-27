@@ -8,6 +8,7 @@
 * [Views](views)
 * [Compiled Linq Queries](compiled-linq-queries)
 * [Schema evolution](schema-evolution)
+* [Generic models](generic-models)
 
 ### Hosting and configuration
 * [Engine](engine)
