@@ -81,7 +81,7 @@ You can use either ad-hoc linq queries passed as lambdas to the engine or you ca
             .OrderByDesc(t => t.DueDy).ToArray());
 
     [Serializable]
-    public class TasksDueBefore<TaskModel, IEnumerable<Task>> : OrigoDB.Core.Query<M,R>
+    public class TasksDueBefore : OrigoDB.Core.Query<TaskModel, IEnumerable<Task>>
     {
        public DateTime DueDate{get;set;}
 
