@@ -72,8 +72,13 @@ Create a command object and pass it to the engine for execution:
 ## Executing queries
 You can use either ad-hoc linq queries passed as lambdas to the engine or you can write strongly typed query classes. 
 ```csharp
-    // ad-hoc linq lambda
-    var tasksDue = engine.Execute(m => m.Tasks.Where(t => DateTime.Today > t.DueBy).OrderByDesc(t => t.DueDy));
+    // can't serialize lambdas, need local engine
+    var localEngine = (ILocalEngine<TaskModel>) engine;
+    
+    //ad-hoc lambda query
+    var tasksDue = localEngine.Execute(db => db.Tasks
+            .Where(t => DateTime.Today > t.DueBy)
+            .OrderByDesc(t => t.DueDy).ToArray());
 
     [Serializable]
     public class TasksDueBefore<TaskModel, IEnumerable<Task>> : OrigoDB.Core.Query<M,R>
