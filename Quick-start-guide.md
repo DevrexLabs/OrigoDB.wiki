@@ -9,7 +9,7 @@ The following topics are covered:
 * Executing queries
 
 ## Add the library
-The OrigoDB.Core library is a single assembly. Grab the latest OrigoDb.Core.dll from the download page and add as a reference to your .NET project. Or install the [nuget package](url:http://nuget.org/List/Packages/OrigoDB.Core) by typing `Install-Package OrigoDB.Core` in visual studio's package manager console.
+The OrigoDB.Core library is a single assembly. Grab the latest OrigoDB.Core.dll from the download page and add as a reference to your .NET project. Or install the [nuget package](url:http://nuget.org/List/Packages/OrigoDB.Core) by typing `Install-Package OrigoDB.Core` in visual studio's package manager console.
 
 ## Define the in-memory model
 Create a class that derives from `Model` and add members to hold data, usually collections. Mark the class and any referenced types with the `Serializable` attribute. An instance of this class is your in-memory database.
@@ -24,7 +24,7 @@ Create a class that derives from `Model` and add members to hold data, usually c
     }
 
     [Serializable]
-    public TaskModel : OrigoDb.Core.Model
+    public class TaskModel : OrigoDB.Core.Model
     {
        public List<Task> Tasks{get;set;}
        public TaskModel() { Tasks = new List<Task>(); }
@@ -36,13 +36,13 @@ Commands are used to update the model. Derive from `Command<M>` or `CommandWithR
 
 ```csharp
     [Serializable]
-    public class AddTaskCommand : OrigoDb.Core.Command<TaskModel>
+    public class AddTaskCommand : OrigoDB.Core.Command<TaskModel>
     {
        public string Title{get;set;}
        public string Description{get;set;}
        public DateTime DueBy{get;set;}
 
-       public void override Execute(TaskModel model)
+       public override void Execute(TaskModel model)
        {
           var task = new Task{ Title = Title, Description = Description, DueBy = DueBy };
           model.Tasks.Add(task);
@@ -76,7 +76,7 @@ You can use either ad-hoc linq queries passed as lambdas to the engine or you ca
     var tasksDue = engine.Execute(m => m.Tasks.Where(t => DateTime.Today > t.DueBy).OrderByDesc(t => t.DueDy));
 
     [Serializable]
-    public class TasksDueBefore<TaskModel, IEnumerable<Task>> : OrigoDb.Core.Query<M,R>
+    public class TasksDueBefore<TaskModel, IEnumerable<Task>> : OrigoDB.Core.Query<M,R>
     {
        public DateTime DueDate{get;set;}
 
